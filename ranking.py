@@ -18,3 +18,4 @@ print("Passed:")
 for s in sorted(passed, key=lambda s: s["mark"]):
     print(f"{s['name']}: {s['mark']}")
 print("Total failed:", len(fail))
+print("Total passed:", len(passed))
