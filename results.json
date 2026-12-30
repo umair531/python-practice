@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Sara",
+    "average": 85.0,
+    "status": "Pass"
+  },
+  {
+    "name": "Sara",
+    "average": 85.0
+  },
+  {
+    "name": "Ali",
+    "average": 65.0,
+    "status": "Pass"
+  },
+  {
+    "name": "Ali",
+    "average": 65.0
+  },
+  {
+    "name": "Ahmed",
+    "average": 40.0,
+    "status": "Fail"
+  },
+  {
+    "name": "Ahmed",
+    "average": 40.0
+  }
+]
