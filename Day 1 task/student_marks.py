@@ -1,8 +1,10 @@
 """Student marks tracker: add students, view results, save them to a file."""
 
 import json
+from pathlib import Path
 
-FILE_NAME = "students.json"
+FOLDER = Path(__file__).parent  # the folder this script is in
+FILE_NAME = FOLDER / "student_marks.json"
 
 
 def load_students():
@@ -23,6 +25,10 @@ def save_students(students):
         json.dump(students, file, indent=2)
 
 
+def get_result(marks):
+    return "Pass" if marks >= 50 else "Fail"
+
+
 def add_student(students):
     name = input("Name: ").strip()
     if not name:
@@ -36,7 +42,7 @@ def add_student(students):
     if not 0 <= marks <= 100:
         print("Marks must be between 0 and 100.")
         return
-    students.append({"name": name, "marks": marks})  # a dictionary in a list
+    students.append({"name": name, "marks": marks, "result": get_result(marks)})
     save_students(students)
     print("Saved.")
 
@@ -47,7 +53,7 @@ def show_students(students):
         return
     total = 0
     for student in students:
-        result = "Pass" if student["marks"] >= 50 else "Fail"
+        result = get_result(student["marks"])
         print(f"{student['name']}: {student['marks']} ({result})")
         total += student["marks"]
     print(f"Average: {total / len(students):.1f}")
@@ -55,6 +61,9 @@ def show_students(students):
 
 def main():
     students = load_students()
+    for student in students:  # add a result to older records
+        student["result"] = get_result(student["marks"])
+    save_students(students)
     while True:
         choice = input("\n1) Add  2) Show  3) Quit: ").strip()
         if choice == "1":

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Umair",
+    "marks": 68.0,
+    "result": "Pass"
+  },
+  {
+    "name": "Ali",
+    "marks": 89.0,
+    "result": "Pass"
+  },
+  {
+    "name": "Alam",
+    "marks": 23.0,
+    "result": "Fail"
+  },
+  {
+    "name": "Hassan",
+    "marks": 65.0,
+    "result": "Pass"
+  },
+  {
+    "name": "thomas",
+    "marks": 90.0,
+    "result": "Pass"
+  },
+  {
+    "name": "Bilal",
+    "marks": 64.0,
+    "result": "Pass"
+  },
+  {
+    "name": "Ahmad",
+    "marks": 95.0,
+    "result": "Pass"
+  }
+]
