@@ -1,5 +1,7 @@
 """Day 2: clean a CSV, run five SQL queries, and do basic maths."""
-
+import os
+from pathlib import Path
+os.chdir(Path(__file__).parent)  # work in this script's folder
 import sqlite3
 
 import numpy as np

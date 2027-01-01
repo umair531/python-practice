@@ -20,3 +20,7 @@ if __name__ == "__main__":
     for name, model in [("Simple", simple), ("Overfitted", complex_tree)]:
         print(f"{name}: train {model.score(X_train, y_train):.2f}, "
               f"test {model.score(X_test, y_test):.2f}")
+for name, X, y in [("train", X_train, y_train), ("test", X_test, y_test)]:
+        np.savetxt(f"{name}_data.csv", np.column_stack([X, y]),
+                   delimiter=",", header="hours,passed", comments="",
+                   fmt=["%.2f", "%d"])
