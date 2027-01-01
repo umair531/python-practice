@@ -11,10 +11,16 @@ from sklearn.tree import DecisionTreeClassifier
 FOLDER = Path(__file__).parent
 
 # 1. Clean the data with pandas
-data = pd.read_csv(FOLDER / "titanic.csv").drop_duplicates()
+raw = pd.read_csv(FOLDER / "titanic.csv")
+print("Before:", len(raw), "rows,", raw["Age"].isna().sum(), "missing ages")
+
+data = raw.drop_duplicates()
 data.columns = data.columns.str.lower()
 data["age"] = data["age"].fillna(data["age"].median())
 data = data[["passengerid", "survived", "pclass", "sex", "age", "fare"]]
+
+print("After:", len(data), "rows,", data["age"].isna().sum(), "missing ages")
+data.to_csv(FOLDER / "titanic_clean.csv", index=False)
 
 # 2. Load it into a database
 db = sqlite3.connect(FOLDER / "titanic.db")
